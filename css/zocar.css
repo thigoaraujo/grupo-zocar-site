@@ -991,3 +991,86 @@ html { scroll-padding-top: 80px; }
 @media (max-width: 900px) {
   .menu a { grid-template-columns: 2.6rem 1fr auto; }
 }
+
+/* ==========================================================================
+   Ajustes da Zocar (02/12, PDF "Site Zocar - Ajustes")
+   1 Textos reais na abertura, Quem somos, Portfólio e panorama; rótulos de seção saem
+   2 Quem somos: duas fotos à esquerda (provisórias), texto em três parágrafos à direita
+   3 Panorama: botão "Fale com um consultor" (veio do Portfólio)
+   4 Setores no lugar das Certificações: 5 lado a lado no computador, faixa com rolagem no tablet e celular
+   5 Contato: foto da fachada; rodapé com ícones das redes e últimos posts do Instagram
+   ========================================================================== */
+
+/* 2. Quem somos */
+.escala--dupla .escala__fotos { display: grid; gap: var(--vao); min-height: 0; }
+.escala--dupla .escala__fotos > figure { grid-column: auto; grid-row: auto; margin: 0; min-height: 0; height: auto; aspect-ratio: auto; overflow: hidden; background: var(--areia-2); }
+.escala--dupla .escala__fotos img { width: 100%; height: 100%; object-fit: cover; }
+.escala--dupla .escala__principal img { object-position: 50% 70%; }
+.escala--dupla .escala__texto h2 { font-size: clamp(1.9rem, min(3.1vw, 5.4svh), 3.2rem); line-height: 1; max-width: 20ch; }
+.escala--dupla .escala__corpo { margin-top: var(--r-titulo); max-width: 54ch; }
+.escala--dupla .escala__corpo p { margin: 0 0 .9em; font-size: 1.05rem; line-height: 1.6; }
+.escala--dupla .escala__corpo p:last-child { margin-bottom: 0; }
+@media (min-width: 901px) {
+  .escala--dupla { grid-template-rows: minmax(0, 1fr); align-items: center; }
+  .escala--dupla .escala__fotos { grid-column: 1 / span 6; grid-row: 1; height: 100%; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+  .escala--dupla .escala__texto { grid-column: 8 / -1; grid-row: 1; align-self: center; }
+}
+@media (max-width: 900px) {
+  .escala--dupla { display: flex; flex-direction: column; height: auto; gap: var(--r-bloco); }
+  .escala--dupla .escala__fotos { grid-template-columns: 1fr 1fr; }
+  .escala--dupla .escala__fotos > figure { aspect-ratio: 4 / 5; }
+  .escala--dupla .escala__texto { padding-top: 0; }
+}
+
+/* 3. Panorama: botão abaixo do texto */
+.panorama__botao { margin-top: var(--r-bloco); }
+
+/* 4. Setores */
+.setores { background: var(--petroleo); color: var(--branco); padding: var(--secao) var(--margem); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--r-bloco) clamp(28px, 3.4vw, 56px); align-items: center; }
+.setores__titulo { font-size: var(--t-apoio); max-width: 13ch; }
+.setores__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1vw, 16px); }
+.setores__lista li { position: relative; aspect-ratio: 3 / 4.3; max-height: min(62svh, 520px); overflow: hidden; border-radius: 10px; background: var(--carvao-2); isolation: isolate; }
+.setores__lista img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva); }
+.setores__lista li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 35, 102, .05) 30%, rgba(0, 22, 63, .88) 100%); }
+.setores__lista span { position: absolute; left: clamp(12px, 1.2vw, 20px); right: clamp(12px, 1.2vw, 20px); bottom: clamp(14px, 1.6vw, 22px); font-stretch: 85%; font-weight: 600; font-size: clamp(1.05rem, 1.35vw, 1.4rem); line-height: 1.1; }
+.setores__lista li:hover img { transform: scale(1.05); }
+.setores + .chamada { border-top: 1px solid var(--linha-clara); }
+.mexe .vazia .setores [data-revela]:not(.titulo-mascara) { transition-delay: calc(150ms + var(--i, 0) * 80ms); }
+.setores__lista img[src*="banner-capa"] { object-position: 66% 50%; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .setores { grid-template-columns: minmax(0, 1fr); }
+  .setores__titulo { max-width: 24ch; }
+}
+/* tablet e celular: faixa que rola para o lado, com o próximo cartão aparecendo */
+@media (max-width: 900px) {
+  .setores { grid-template-columns: minmax(0, 1fr); }
+  .setores__lista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--margem); margin: 0 calc(-1 * var(--margem)); padding: 0 var(--margem) 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .setores__lista::-webkit-scrollbar { display: none; }
+  .setores__lista li { flex: 0 0 clamp(200px, 38vw, 300px); scroll-snap-align: start; max-height: none; }
+  .setores__lista span { font-size: 1.2rem; }
+}
+@media (max-width: 599px) {
+  .setores__lista li { flex-basis: 64vw; }
+}
+
+/* 5. Contato: foto da fachada (vertical) */
+.chamada__foto img[src*="fachada-totem"] { object-position: 100% 30%; transform-origin: 100% 50%; }
+.unidades a { color: inherit; text-decoration: none; }
+.unidades a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 5. Rodapé: redes à esquerda, posts do Instagram à direita */
+.redes { list-style: none; margin: 4px 0 0; padding: 0; display: flex !important; gap: 10px; }
+.redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--linha-clara); color: var(--branco); transition: box-shadow var(--rapido), color var(--rapido); }
+.redes a:hover { box-shadow: inset 0 0 0 1.5px var(--branco); color: var(--branco); }
+.insta__titulo { margin: 0 0 14px; font: 500 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cinza-claro); }
+.insta__titulo a { color: inherit; }
+.insta__grade { list-style: none; margin: 0; padding: 0; display: grid !important; grid-template-columns: repeat(6, clamp(56px, 5.6vw, 88px)); gap: 8px !important; }
+.insta__grade a { display: block; overflow: hidden; border-radius: 6px; }
+.insta__grade img { width: 100%; aspect-ratio: 1; object-fit: cover; margin: 0; transition: transform .6s var(--curva), opacity var(--rapido); }
+.insta__grade a:hover img { transform: scale(1.06); opacity: .85; }
+@media (max-width: 900px) {
+  .insta__grade { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .insta__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
