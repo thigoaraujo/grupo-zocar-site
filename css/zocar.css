@@ -1074,3 +1074,47 @@ html { scroll-padding-top: 80px; }
 @media (max-width: 599px) {
   .insta__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ==========================================================================
+   Setores em carrossel (02/12): cartões maiores, setas, encaixe e esmaecimento
+   nas laterais (só do lado em que ainda há cartões; o JS liga --fade-e / --fade-d)
+   ========================================================================== */
+@property --fade-e { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-d { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.setores { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); grid-template-rows: auto auto; align-items: end; row-gap: var(--r-bloco); }
+.setores__titulo { grid-column: 1; grid-row: 1; align-self: end; }
+.setores__controles { grid-column: 1; grid-row: 2; align-self: start; display: flex; gap: 10px; }
+.setores__lista { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: clamp(10px, 1vw, 16px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px;
+  --fade: clamp(40px, 6vw, 110px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-e), #000 calc(100% - var(--fade-d)), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-e), #000 calc(100% - var(--fade-d)), transparent 100%);
+  transition: --fade-e .35s ease, --fade-d .35s ease; }
+.setores__lista::-webkit-scrollbar { display: none; }
+.setores__lista.tem-antes { --fade-e: var(--fade); }
+.setores__lista.tem-depois { --fade-d: var(--fade); }
+.setores__lista:focus-visible { outline-offset: 6px; }
+.setores__lista li { flex: 0 0 calc((100% - 2 * clamp(10px, 1vw, 16px)) / 3.25); scroll-snap-align: start; max-height: none; aspect-ratio: 3 / 4; }
+.setores__lista span { font-size: clamp(1.15rem, 1.6vw, 1.6rem); }
+.setores__seta { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--branco); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); font-size: 1.25rem; cursor: pointer; transition: background var(--rapido), color var(--rapido), box-shadow var(--rapido), opacity var(--rapido); }
+.setores__seta:hover:not(:disabled) { background: var(--branco); color: var(--petroleo); box-shadow: none; }
+.setores__seta:disabled { opacity: .35; cursor: default; }
+.setores__lista.arrastando { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; }
+.setores__lista.arrastando img { pointer-events: none; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .setores { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; }
+  .setores__titulo { grid-column: 1; grid-row: 1; }
+  .setores__controles { grid-column: 2; grid-row: 1; align-self: end; }
+  .setores__lista { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 900px) {
+  .setores { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; }
+  .setores__titulo { grid-column: 1 / -1; grid-row: 1; }
+  .setores__lista { grid-column: 1 / -1; grid-row: 2; margin: 0 calc(-1 * var(--margem)); padding: 0 var(--margem) 2px; scroll-padding-left: var(--margem); }
+  .setores__lista li { flex: 0 0 clamp(200px, 40vw, 300px); }
+  .setores__controles { grid-column: 1 / -1; grid-row: 3; justify-content: flex-end; }
+  .setores__seta { width: 46px; height: 46px; }
+}
+@media (max-width: 599px) {
+  .setores__lista li { flex-basis: 66vw; }
+}
+@media (prefers-reduced-motion: reduce) { .setores__lista { scroll-behavior: auto; } }

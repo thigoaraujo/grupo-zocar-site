@@ -393,3 +393,50 @@
     document.querySelectorAll('[data-revela="mascara"]').forEach(function (f) { obsFoto.observe(f); });
   }
 })();
+
+/* ---------- Setores em carrossel (02/12) ----------
+   Setas andam um cartão; esmaecimento só do lado em que ainda há cartões; arrastar com o mouse. */
+(function () {
+  var lista = document.querySelector('[data-carrossel]');
+  if (!lista) return;
+  var setas = document.querySelectorAll('[data-setores]');
+  var passo = function () { var li = lista.querySelector('li'); return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(lista).columnGap || 0) : lista.clientWidth; };
+  var atualiza = function () {
+    var max = lista.scrollWidth - lista.clientWidth - 2;
+    var antes = lista.scrollLeft > 2, depois = lista.scrollLeft < max;
+    lista.classList.toggle('tem-antes', antes);
+    lista.classList.toggle('tem-depois', depois);
+    setas.forEach(function (b) { b.disabled = b.getAttribute('data-setores') === '-1' ? !antes : !depois; });
+  };
+  setas.forEach(function (b) {
+    b.addEventListener('click', function () { lista.scrollBy({ left: passo() * +b.getAttribute('data-setores') }); });
+  });
+  lista.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); lista.scrollBy({ left: passo() * (e.key === 'ArrowRight' ? 1 : -1) }); }
+  });
+  lista.addEventListener('scroll', atualiza, { passive: true });
+  window.addEventListener('resize', atualiza);
+  window.addEventListener('load', atualiza);
+  atualiza();
+
+  /* arrastar com o mouse (no toque o navegador já rola sozinho) */
+  var x0 = 0, s0 = 0, moveu = false, ativo = false;
+  lista.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    ativo = true; moveu = false; x0 = e.clientX; s0 = lista.scrollLeft;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!ativo) return;
+    var dx = e.clientX - x0;
+    if (!moveu && Math.abs(dx) > 5) { moveu = true; lista.classList.add('arrastando'); }
+    if (moveu) lista.scrollLeft = s0 - dx;
+  });
+  window.addEventListener('pointerup', function () {
+    if (!ativo) return; ativo = false;
+    if (moveu) {
+      lista.classList.remove('arrastando');
+      var p = passo(); lista.scrollTo({ left: Math.round(lista.scrollLeft / p) * p });
+    }
+  });
+  lista.addEventListener('dragstart', function (e) { e.preventDefault(); });
+})();
