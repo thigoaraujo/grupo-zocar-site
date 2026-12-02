@@ -1199,3 +1199,86 @@ html { scroll-padding-top: 80px; }
   .cronologia__trilho.tem-antes { --fade-e: var(--fade); }
   .cronologia__trilho.tem-depois { --fade-d: var(--fade); }
 }
+
+/* ==========================================================================
+   Contato com formulário (02/12, briefing pág. 13 e 14)
+   Computador: foto | contatos agrupados | formulário em cartão branco.
+   Tablet e celular: foto em faixa, contatos e formulário um embaixo do outro.
+   ========================================================================== */
+.chamada--form .chamada__texto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--r-bloco) clamp(28px, 3.4vw, 56px); align-items: start; }
+.chamada--form h2 { font-size: var(--t-apoio); max-width: 16ch; }
+.chamada--form .unidades { grid-template-columns: minmax(0, 1fr) !important; margin-top: var(--r-bloco); }
+.chamada--form .unidades article { padding: clamp(14px, 2svh, 20px) 0; }
+.chamada--form .unidades h3 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); }
+.contato__mapa { display: inline-flex; gap: 6px; margin-top: 4px; font-size: .9rem; font-weight: 600; text-decoration: none; color: var(--branco); border-bottom: 1px solid oklch(var(--branco-lch) / 0.35); padding-bottom: 1px; }
+.contato__mapa:hover { border-bottom-color: var(--branco); }
+.contato__canais { margin: var(--r-bloco) 0 0; display: grid; gap: 14px; }
+.contato__canais div { display: grid; gap: 4px; }
+.contato__canais dt { color: var(--petroleo-claro); }
+.contato__canais dd { margin: 0; color: oklch(var(--branco-lch) / 0.85); }
+.contato__canais a { color: var(--branco); text-decoration: none; border-bottom: 1px solid oklch(var(--branco-lch) / 0.35); }
+
+/* cartão do formulário */
+.mensagem { background: var(--branco); color: var(--tinta); border-radius: 14px; padding: clamp(24px, 3vw, 44px); box-shadow: 0 30px 60px -30px oklch(0% 0 0 / 0.45); }
+.mensagem__titulo { font-stretch: 80%; font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.2rem); letter-spacing: -.01em; color: var(--petroleo); }
+.mensagem__apoio { margin: 6px 0 clamp(16px, 2.4svh, 24px); font-size: .85rem; color: var(--tinta-2); }
+.mensagem__campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px var(--vao); }
+.mensagem .campo { gap: 6px; }
+.mensagem .campo label { font-size: .85rem; font-weight: 600; color: var(--tinta); }
+.mensagem .campo label span[aria-hidden] { color: var(--petroleo); }
+.mensagem .campo input:not([type="checkbox"]), .mensagem .campo select, .mensagem .campo textarea { min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--linha-escura); border-radius: var(--raio); background: var(--areia); font-size: 1rem; transition: border-color var(--rapido), background var(--rapido), box-shadow var(--rapido); }
+.mensagem .campo textarea { min-height: 120px; resize: vertical; }
+.mensagem .campo select { appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--petroleo) 50%), linear-gradient(135deg, var(--petroleo) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; }
+.mensagem .campo input:not([type="checkbox"]):focus, .mensagem .campo select:focus, .mensagem .campo textarea:focus { outline: none; border-color: var(--petroleo); background-color: var(--branco); box-shadow: 0 0 0 3px oklch(var(--petroleo-lch) / 0.15); }
+.mensagem .campo input::placeholder, .mensagem .campo textarea::placeholder { color: oklch(var(--grafite-lch) / 0.45); }
+.campo__erro { min-height: 0; font-size: .8rem; color: oklch(50% 0.17 25); }
+.campo__erro:empty { display: none; }
+.mensagem .campo--erro input:not([type="checkbox"]), .mensagem .campo--erro select, .mensagem .campo--erro textarea { border-color: oklch(55% 0.17 25); background-color: oklch(97% 0.015 25); }
+.aceite { display: flex !important; align-items: flex-start; gap: 10px; font-weight: 400 !important; font-size: .88rem !important; color: var(--tinta-2) !important; cursor: pointer; }
+.aceite input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--petroleo); }
+.mensagem__enviar { margin-top: clamp(18px, 2.6svh, 26px); width: 100%; background: var(--petroleo); color: var(--branco); }
+.mensagem__enviar:hover { background: var(--carvao); }
+.mensagem__enviar:disabled { opacity: .6; cursor: progress; }
+.mensagem__aviso { display: none; margin: 14px 0 0; padding: 12px 14px; border-radius: var(--raio); font-size: .92rem; }
+.mensagem__aviso.ok { display: block; background: oklch(95% 0.03 160); color: oklch(35% 0.08 160); }
+.mensagem__aviso.erro { display: block; background: oklch(96% 0.02 25); color: oklch(45% 0.15 25); }
+
+/* página própria (contato.html): sem foto, a seção é só contatos + formulário */
+.chamada--pagina { display: block; min-height: 0 !important; }
+.chamada--pagina .chamada__texto { padding: var(--secao) var(--margem) !important; max-width: 1560px; margin: 0 auto; }
+.chamada--pagina h1 { font-size: var(--t-secao); line-height: .98; max-width: 12ch; }
+.contato__apoio { margin: var(--r-titulo) 0 0; color: oklch(var(--branco-lch) / 0.8); max-width: 44ch; }
+@media (min-width: 1101px) {
+  .chamada--pagina .contato__info { position: sticky; top: calc(72px + var(--r-bloco)); }
+}
+@media (max-width: 1100px) {
+  .chamada--form .chamada__texto { grid-template-columns: minmax(0, 1fr); }
+  .chamada--form .unidades { grid-template-columns: 1fr 1fr !important; gap: 0 var(--vao); }
+  .chamada--form .contato__canais { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 599px) {
+  .chamada--form .unidades, .chamada--form .contato__canais { grid-template-columns: minmax(0, 1fr) !important; }
+  .mensagem__campos { grid-template-columns: minmax(0, 1fr); }
+  .mensagem { margin: 0 calc(-1 * var(--margem) + 8px); padding: 24px 18px; }
+}
+
+/* ==========================================================================
+   Transição entre páginas (02/12): ao entrar e ao sair (View Transitions entre documentos).
+   O conteúdo sai subindo e esmaecendo; o novo entra de baixo. O cabeçalho fica no lugar.
+   Navegador sem suporte (Firefox) só troca de página, sem quebrar nada.
+   ========================================================================== */
+@view-transition { navigation: auto; }
+.cabecalho { view-transition-name: cabecalho; }
+::view-transition-old(root) { animation: zr-pagina-sai .32s cubic-bezier(.5, 0, .75, 0) both; }
+::view-transition-new(root) { animation: zr-pagina-entra .6s cubic-bezier(.16, 1, .3, 1) .08s both; }
+::view-transition-group(cabecalho) { animation-duration: .45s; }
+@keyframes zr-pagina-sai { to { opacity: 0; transform: translateY(-28px); filter: blur(2px); } }
+@keyframes zr-pagina-entra { from { opacity: 0; transform: translateY(40px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+/* acertos da página de contato: o reset de .vazia main p zerava estas margens */
+.vazia main .contato__apoio { margin-top: var(--r-titulo); }
+.vazia main .mensagem__apoio { margin: 6px 0 clamp(16px, 2.4svh, 24px); }
+.vazia main .mensagem__aviso { margin-top: 14px; }
+.aceite input { margin-top: 2px !important; }

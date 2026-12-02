@@ -487,3 +487,66 @@
   window.addEventListener('resize', atualiza);
   atualiza();
 })();
+
+/* ---------- Formulário de contato (02/12, briefing pág. 13) ----------
+   Valida no navegador, com mensagem em cada campo; máscara de telefone; isca contra robôs.
+   Envio: window.ZOCAR_FORM (montar.py, FORM_ENDPOINT). Vazio = prévia: nada é enviado. */
+(function () {
+  var form = document.getElementById('form-mensagem');
+  if (!form) return;
+  var aviso = form.querySelector('.mensagem__aviso');
+  var botao = form.querySelector('.mensagem__enviar');
+  var destino = window.ZOCAR_FORM || '';
+
+  var tel = form.telefone;
+  tel.addEventListener('input', function () {
+    var d = tel.value.replace(/\D/g, '').slice(0, 11), v = d;
+    if (d.length > 2) v = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 6) v = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    tel.value = v;
+  });
+
+  var regras = {
+    nome: function (v) { return v.trim().length >= 2 || 'Informe seu nome.'; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Informe um e-mail válido.'; },
+    telefone: function (v) { var n = v.replace(/\D/g, '').length; return (n === 10 || n === 11) || 'Informe o telefone com DDD.'; },
+    assunto: function (v) { return !!v || 'Escolha o assunto.'; },
+    mensagem: function (v) { return v.trim().length >= 10 || 'Conte um pouco do que você precisa.'; },
+    aceite: function (_, el) { return el.checked || 'É preciso concordar para enviarmos a resposta.'; }
+  };
+  var confere = function (nome) {
+    var el = form.elements[nome], r = regras[nome](el.value, el);
+    var caixa = el.closest('.campo'), erro = caixa.querySelector('.campo__erro');
+    var ok = r === true;
+    caixa.classList.toggle('campo--erro', !ok);
+    el.setAttribute('aria-invalid', String(!ok));
+    if (erro && erro.id) { el.setAttribute('aria-describedby', erro.id); erro.textContent = ok ? '' : r; }
+    return ok;
+  };
+  Object.keys(regras).forEach(function (nome) {
+    var el = form.elements[nome];
+    el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur', function () { confere(nome); });
+    el.addEventListener('input', function () { if (el.closest('.campo').classList.contains('campo--erro')) confere(nome); });
+  });
+
+  var mostra = function (tipo, texto) { aviso.className = 'mensagem__aviso ' + tipo; aviso.textContent = texto; };
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var falhas = Object.keys(regras).filter(function (n) { return !confere(n); });
+    if (falhas.length) { form.elements[falhas[0]].focus(); mostra('erro', 'Confira os campos destacados.'); return; }
+    if (form.site.value) { form.reset(); mostra('ok', 'Mensagem enviada. Obrigado!'); return; }   // isca: robô
+    if (!destino) {
+      mostra('ok', 'Prévia de demonstração: a mensagem não foi enviada. Na versão final, ela chega ao comercial do Grupo Zocar Rio.');
+      return;
+    }
+    botao.disabled = true; botao.classList.add('enviando');
+    var dados = new FormData(form); dados.delete('site');
+    var appsScript = /script\.google\.com/.test(destino);
+    fetch(destino, appsScript ? { method: 'POST', body: dados, mode: 'no-cors' } : { method: 'POST', body: dados, headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!appsScript && !r.ok) throw new Error(r.status); })
+      .then(function () { form.reset(); mostra('ok', 'Mensagem enviada. Nossa equipe responde em breve.'); })
+      .catch(function () { mostra('erro', 'Não foi possível enviar agora. Tente de novo ou fale pelo telefone ou e-mail ao lado.'); })
+      .then(function () { botao.disabled = false; botao.classList.remove('enviando'); });
+  });
+})();

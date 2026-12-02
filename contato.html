@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato | Grupo Zocar Rio</title>
+  <meta name="description" content="Fale com o Grupo Zocar Rio: telefones e endereços da matriz no Rio de Janeiro/RJ e da filial em Castelo/ES, e formulário de mensagem.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://zocarrio.com.br/contato.html">
+  <meta name="theme-color" content="#061433">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Grupo Zocar Rio">
+  <meta property="og:title" content="Contato | Grupo Zocar Rio">
+  <meta property="og:description" content="Fale com o Grupo Zocar Rio: telefones e endereços da matriz no Rio de Janeiro/RJ e da filial em Castelo/ES, e formulário de mensagem.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/simbolo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/zocar.css?v=62">
+</head>
+<body class="pagina-contato vazia">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo"><span class="demo__longo">Prévia de estrutura: textos em lorem ipsum com o número de caracteres de cada campo.</span><span class="demo__curto">Prévia: lorem ipsum com contagem.</span> <button type="button" class="demo__contagem" aria-pressed="true">Ocultar contagem</button></p>
+
+  <header class="cabecalho">
+    <a class="marca" href="index.html" aria-label="Grupo Zocar Rio, página inicial">
+      <img src="img/logo-claro.png" alt="Grupo Zocar Rio" width="1200" height="247">
+    </a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="menu-botao__traco" aria-hidden="true"></span>Menu</button>
+    <nav class="menu" id="menu-principal" aria-label="Principal">
+      <ul>
+          <li><a href="index.html#quem-somos">Quem somos</a></li>
+          <li><a href="index.html#historia">História</a></li>
+          <li><a href="index.html#setores">Setores</a></li>
+          <li><a href="contato.html" aria-current="page">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+<!-- CONTATO (página 02 do briefing, 02/12): contatos agrupados à esquerda, formulário em destaque à direita.
+         Sem mapa embutido: cada unidade tem "Ver no mapa" (Google Maps), para não repetir mapas. -->
+    <section class="chamada chamada--form chamada--pagina" aria-labelledby="t-contato">
+      <div class="chamada__texto">
+        <div class="contato__info">
+          <p class="rotulo">Contato</p>
+          <h1 id="t-contato">Fale com o Grupo Zocar Rio</h1>
+          <p class="contato__apoio" data-revela style="--i:1"><span class="lorem" data-car="110">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore ma.</span></p>
+          <div class="unidades">
+            <article>
+              <span class="mono">Matriz</span><h3>Rio de Janeiro, RJ</h3>
+              <p><a href="tel:+552124720117">(21) 2472-0117</a></p>
+              <p>Rodovia Presidente Dutra, 555, Parada de Lucas</p>
+              <p><a class="contato__mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Rodovia%20Presidente%20Dutra%2C%20555%2C%20Parada%20de%20Lucas%2C%20Rio%20de%20Janeiro%20-%20RJ" target="_blank" rel="noopener">Ver no mapa <span aria-hidden="true">↗</span></a></p>
+            </article>
+            <article>
+              <span class="mono">Filial</span><h3>Castelo, ES</h3>
+              <p><a href="tel:+552835421259">(28) 3542-1259</a></p>
+              <p>Rua Alfredo Marun Massad, s/n, Parque Industrial Esplanada</p>
+              <p><a class="contato__mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Alfredo%20Marun%20Massad%2C%20Parque%20Industrial%20Esplanada%2C%20Castelo%20-%20ES" target="_blank" rel="noopener">Ver no mapa <span aria-hidden="true">↗</span></a></p>
+            </article>
+          </div>
+          <dl class="contato__canais">
+            <div><dt class="mono">E-mail comercial</dt><dd><a href="mailto:comercial@zocarrio.com.br">comercial@zocarrio.com.br</a></dd></div>
+            <div><dt class="mono">Horário</dt><dd>Seg. a sex., 8h às 18h<br>Sáb., 8h às 12h</dd></div>
+          </dl>
+        </div>
+
+
+        <form class="mensagem" id="form-mensagem" novalidate aria-labelledby="t-mensagem" data-revela style="--i:2">
+          <h3 id="t-mensagem" class="mensagem__titulo">Envie uma mensagem</h3>
+          <p class="mensagem__apoio">Campos com <span aria-hidden="true">*</span><span class="so-leitor">asterisco</span> são obrigatórios.</p>
+          <div class="mensagem__campos">
+            <div class="campo"><label for="fm-nome">Nome <span aria-hidden="true">*</span></label><input id="fm-nome" name="nome" autocomplete="name" required maxlength="120"><small class="campo__erro" id="fm-nome-erro"></small></div>
+            <div class="campo"><label for="fm-empresa">Empresa</label><input id="fm-empresa" name="empresa" autocomplete="organization" maxlength="120"><small class="campo__erro"></small></div>
+            <div class="campo"><label for="fm-email">E-mail <span aria-hidden="true">*</span></label><input id="fm-email" name="email" type="email" autocomplete="email" required maxlength="160"><small class="campo__erro" id="fm-email-erro"></small></div>
+            <div class="campo"><label for="fm-telefone">Telefone ou WhatsApp <span aria-hidden="true">*</span></label><input id="fm-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" placeholder="(00) 00000-0000"><small class="campo__erro" id="fm-telefone-erro"></small></div>
+            <div class="campo campo--cheio">
+              <label for="fm-assunto">Assunto <span aria-hidden="true">*</span></label>
+              <select id="fm-assunto" name="assunto" required>
+                <option value="">Selecione</option>
+                <option>Locação de equipamentos</option>
+                <option>Compra de equipamentos</option>
+                <option>Outro assunto</option>
+              </select>
+              <small class="campo__erro" id="fm-assunto-erro"></small>
+            </div>
+            <div class="campo campo--cheio"><label for="fm-mensagem">Mensagem <span aria-hidden="true">*</span></label><textarea id="fm-mensagem" name="mensagem" required maxlength="2000" placeholder="Equipamento, local da operação, prazo..."></textarea><small class="campo__erro" id="fm-mensagem-erro"></small></div>
+            <div class="campo campo--isca" aria-hidden="true"><label for="fm-site">Não preencha</label><input id="fm-site" name="site" tabindex="-1" autocomplete="off"></div>
+            <div class="campo campo--cheio campo--aceite">
+              <label class="aceite"><input type="checkbox" id="fm-aceite" name="aceite" required> <span>Concordo que o Grupo Zocar Rio use estes dados apenas para responder a esta mensagem.</span></label>
+              <small class="campo__erro" id="fm-aceite-erro"></small>
+            </div>
+          </div>
+          <button class="botao mensagem__enviar" type="submit">Enviar mensagem <span class="seta" aria-hidden="true">→</span></button>
+          <p class="mensagem__aviso" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape rodape--enxuto">
+    <div class="rodape__grade">
+      <div>
+        <img src="img/logo-claro.png" alt="Grupo Zocar Rio" width="1200" height="247" loading="lazy">
+        <ul class="redes" aria-label="Redes sociais">
+          <li><a href="https://www.instagram.com/grupozocarrio/" target="_blank" rel="noopener" aria-label="Instagram do Grupo Zocar Rio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
+          <li><a href="#" target="_blank" rel="noopener" aria-label="LinkedIn do Grupo Zocar Rio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4z"/></svg></a></li>
+        </ul>
+      </div>
+      <section class="insta" aria-labelledby="insta-titulo" data-insta-feed="" data-insta-perfil="https://www.instagram.com/grupozocarrio/">
+        <h2 class="insta__titulo" id="insta-titulo"><a href="https://www.instagram.com/grupozocarrio/" target="_blank" rel="noopener">Últimas do Instagram</a></h2>
+        <ul class="insta__grade" data-insta-grade>
+          <li><a href="https://www.instagram.com/grupozocarrio/" target="_blank" rel="noopener"><img src="img/midia/frota-zocar.webp" alt="" width="300" height="300" loading="lazy"></a></li>
+          <li><a href="https://www.instagram.com/grupozocarrio/" target="_blank" rel="noopener"><img src="img/midia/escavadeiras-fileira.webp" alt="" width="300" height="300" loading="lazy"></a></li>
+          <li><a href="https://www.instagram.com/grupozocarrio/" target="_blank" rel="noopener"><img src="img/midia/carregadeiras.webp" alt="" width="300" height="300" loading="lazy"></a></li>
+          <li><a href="https://www.instagram.com/grupozocarrio/" target="_blank" rel="noopener"><img src="img/midia/mina-aerea.webp" alt="" width="300" height="300" loading="lazy"></a></li>
+          <li><a href="https://www.instagram.com/grupozocarrio/" target="_blank" rel="noopener"><img src="img/midia/maquinas-patio.webp" alt="" width="300" height="300" loading="lazy"></a></li>
+          <li><a href="https://www.instagram.com/grupozocarrio/" target="_blank" rel="noopener"><img src="img/midia/caminhao-tanque.webp" alt="" width="300" height="300" loading="lazy"></a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="rodape__base"><span>© <span data-ano>2026</span> Grupo Zocar Rio. Prévia de estrutura.</span><span>Site por <a href="https://studiotavi.github.io" target="_blank" rel="noopener">Tavi studio</a></span></p>
+  </footer>
+
+  <div class="cotacao" data-cotacao hidden>
+    <p class="cotacao__lista"><span class="mono">Orçamento</span> <span data-cotacao-lista></span></p>
+    <div class="cotacao__acoes">
+      <a class="botao" data-cotacao-whats href="https://wa.me/5500000000000" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <a class="link" href="tel:+552124720117">Ligar</a>
+      <button class="link" type="button" data-cotacao-limpar>Limpar</button>
+    </div>
+  </div>
+
+  <dialog class="dossie" data-dossie aria-labelledby="dossie-titulo"></dialog>
+
+  <script>window.ZOCAR_WHATSAPP = '5500000000000'; window.ZOCAR_FORM = '';</script>
+  <script src="js/patio.js?v=62"></script>
+  <script src="js/zocar.js?v=62"></script>
+  <script src="js/instagram.js?v=62"></script>
+</body>
+</html>
