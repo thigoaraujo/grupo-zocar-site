@@ -455,20 +455,35 @@
   lista.addEventListener('dragstart', function (e) { e.preventDefault(); });
 })();
 
-/* ---------- Celular e tablet: três variações (02/12, só na prévia) ----------
-   Troca a classe m-a | m-b | m-c no <html> na hora, sem recarregar; guarda a escolha. */
+/* ---------- Cronologia no celular e tablet (02/12): tracinhos que acompanham o carrossel ---------- */
 (function () {
-  var nav = document.querySelector('.variacoes-mob');
-  var raiz = document.documentElement;
-  var q = (location.search.match(/mobile=([abc])/) || [])[1];
-  try { q = q || localStorage.getItem('zocar-mobile'); } catch (e) {}
-  q = /^[abc]$/.test(q || '') ? q : 'a';
-  var aplica = function (v) {
-    raiz.classList.remove('m-a', 'm-b', 'm-c'); raiz.classList.add('m-' + v);
-    if (nav) nav.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mob') === v)); });
-    try { localStorage.setItem('zocar-mobile', v); } catch (e) {}
-    window.dispatchEvent(new Event('resize'));
+  var secao = document.querySelector('.cronologia');
+  var cr = document.querySelector('.cronologia__trilho');
+  if (!secao || !cr) return;
+  var marcos = Array.prototype.slice.call(cr.querySelectorAll('.marco'));
+  if (marcos.length < 2) return;
+  var nav = document.createElement('div');
+  nav.className = 'cronologia__pontos';
+  nav.setAttribute('aria-label', 'Marcos da história');
+  marcos.forEach(function (m, n) {
+    var b = document.createElement('button'); b.type = 'button';
+    var ano = m.querySelector('.marco__ano');
+    b.setAttribute('aria-label', 'Ver marco ' + (n + 1) + (ano ? ': ' + ano.textContent.trim() : ''));
+    b.addEventListener('click', function () { cr.scrollTo({ left: m.offsetLeft - parseFloat(getComputedStyle(cr).scrollPaddingLeft || 0), behavior: 'smooth' }); });
+    nav.appendChild(b);
+  });
+  secao.appendChild(nav);
+  var botoes = nav.children;
+  var atualiza = function () {
+    var ref = cr.scrollLeft + (parseFloat(getComputedStyle(cr).scrollPaddingLeft) || 0), melhor = 0, dist = Infinity;
+    if (cr.scrollLeft >= cr.scrollWidth - cr.clientWidth - 2) melhor = marcos.length - 1;
+    else marcos.forEach(function (m, n) { var d = Math.abs(m.offsetLeft - ref); if (d < dist) { dist = d; melhor = n; } });
+    Array.prototype.forEach.call(botoes, function (b, n) { b.classList.toggle('ativo', n === melhor); b.setAttribute('aria-current', n === melhor ? 'true' : 'false'); });
+    var rola = cr.scrollWidth > cr.clientWidth + 2;
+    cr.classList.toggle('tem-antes', rola && cr.scrollLeft > 2);
+    cr.classList.toggle('tem-depois', rola && cr.scrollLeft < cr.scrollWidth - cr.clientWidth - 2);
   };
-  aplica(q);
-  if (nav) nav.addEventListener('click', function (e) { var b = e.target.closest('[data-mob]'); if (b) aplica(b.getAttribute('data-mob')); });
+  cr.addEventListener('scroll', atualiza, { passive: true });
+  window.addEventListener('resize', atualiza);
+  atualiza();
 })();
