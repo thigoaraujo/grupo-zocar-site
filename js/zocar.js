@@ -394,49 +394,118 @@
   }
 })();
 
-/* ---------- Setores em carrossel (02/12) ----------
-   Setas andam um cartão; esmaecimento só do lado em que ainda há cartões; arrastar com o mouse. */
+/* ---------- Setores em carrossel (02/12): três variações para escolher (?carrossel=a|b|c) ----------
+   A · Setas: faixa com setas, encaixe por cartão, esmaecimento só do lado em que há cartões.
+   B · Destaque central: cartão do meio em destaque, contador, pontos e avanço automático lento.
+   C · Esteira contínua: cartões passando em laço, devagar; pausa ao passar o mouse. */
 (function () {
+  var secao = document.querySelector('.setores');
   var lista = document.querySelector('[data-carrossel]');
-  if (!lista) return;
-  var setas = document.querySelectorAll('[data-setores]');
-  var passo = function () { var li = lista.querySelector('li'); return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(lista).columnGap || 0) : lista.clientWidth; };
+  if (!secao || !lista) return;
+  var q = (location.search.match(/carrossel=([abc])/) || [])[1] || 'a';
+  secao.classList.add('setores--' + q);
+  document.querySelectorAll('[data-variacao]').forEach(function (a) {
+    if (a.getAttribute('data-variacao') === q) a.setAttribute('aria-current', 'true');
+  });
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var itens = Array.prototype.slice.call(lista.children);
+  var setas = secao.querySelectorAll('[data-setores]');
+  var contador = secao.querySelector('.setores__contador');
+  var pontos = secao.querySelector('.setores__pontos');
+
+  /* ----- C: esteira (a lista é duplicada para o laço não ter emenda) ----- */
+  if (q === 'c') {
+    var trilho = document.createElement('div'); trilho.className = 'setores__esteira';
+    lista.parentNode.insertBefore(trilho, lista); trilho.appendChild(lista);
+    lista.removeAttribute('tabindex');
+    itens.forEach(function (li) { li.removeAttribute('data-revela'); });
+    itens.forEach(function (li) {
+      var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); lista.appendChild(c);
+    });
+    return;
+  }
+
+  /* B: o destaque controla escala e opacidade; a entrada padrão (data-revela) atrapalharia */
+  if (q === 'b') itens.forEach(function (li) { li.removeAttribute('data-revela'); });
+
+  var vao = function () { return parseFloat(getComputedStyle(lista).columnGap) || 0; };
+  var passo = function () { return itens[0].getBoundingClientRect().width + vao(); };
+  var atual = 0;
+  var irPara = function (n) {
+    n = Math.max(0, Math.min(itens.length - 1, n));
+    var li = itens[n];
+    var alvo = q === 'b' ? li.offsetLeft - (lista.clientWidth - li.offsetWidth) / 2 : li.offsetLeft - parseFloat(getComputedStyle(lista).paddingLeft);
+    lista.scrollTo({ left: alvo });
+  };
+
+  var relogio = null, pausado = false;
+  var adia = function () {
+    clearInterval(relogio);
+    if (q !== 'b' || calmo) return;
+    relogio = setInterval(function () { if (!pausado && !document.hidden) irPara(atual === itens.length - 1 ? 0 : atual + 1); }, 4500);
+  };
+
+  if (q === 'b' && pontos) {
+    itens.forEach(function (li, n) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'setores__ponto';
+      b.setAttribute('aria-label', 'Ir para ' + li.textContent.trim());
+      b.addEventListener('click', function () { irPara(n); adia(); });
+      pontos.appendChild(b);
+    });
+    pontos.removeAttribute('aria-hidden');
+  }
+
   var atualiza = function () {
     var max = lista.scrollWidth - lista.clientWidth - 2;
     var antes = lista.scrollLeft > 2, depois = lista.scrollLeft < max;
     lista.classList.toggle('tem-antes', antes);
     lista.classList.toggle('tem-depois', depois);
-    setas.forEach(function (b) { b.disabled = b.getAttribute('data-setores') === '-1' ? !antes : !depois; });
+    if (q === 'b') {
+      var meio = lista.scrollLeft + lista.clientWidth / 2, melhor = 0, dist = Infinity;
+      itens.forEach(function (li, n) { var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - meio); if (d < dist) { dist = d; melhor = n; } });
+      atual = melhor;
+      itens.forEach(function (li, n) { li.classList.toggle('ativo', n === atual); });
+      if (contador) contador.textContent = String(atual + 1).padStart(2, '0') + ' / ' + String(itens.length).padStart(2, '0');
+      if (pontos) Array.prototype.forEach.call(pontos.children, function (b, n) { b.classList.toggle('ativo', n === atual); });
+      setas.forEach(function (b) { b.disabled = b.getAttribute('data-setores') === '-1' ? atual === 0 : atual === itens.length - 1; });
+    } else {
+      setas.forEach(function (b) { b.disabled = b.getAttribute('data-setores') === '-1' ? !antes : !depois; });
+    }
   };
-  setas.forEach(function (b) {
-    b.addEventListener('click', function () { lista.scrollBy({ left: passo() * +b.getAttribute('data-setores') }); });
-  });
+
+  ['pointerenter', 'focusin'].forEach(function (ev) { lista.addEventListener(ev, function () { pausado = true; }); });
+  ['pointerleave', 'focusout'].forEach(function (ev) { lista.addEventListener(ev, function () { pausado = false; }); });
+  lista.addEventListener('touchstart', adia, { passive: true });
+
+  var anda = function (dir) { if (q === 'b') irPara(atual + dir); else lista.scrollBy({ left: passo() * dir }); adia(); };
+  setas.forEach(function (b) { b.addEventListener('click', function () { anda(+b.getAttribute('data-setores')); }); });
   lista.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); lista.scrollBy({ left: passo() * (e.key === 'ArrowRight' ? 1 : -1) }); }
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault(); anda(e.key === 'ArrowRight' ? 1 : -1);
   });
   lista.addEventListener('scroll', atualiza, { passive: true });
   window.addEventListener('resize', atualiza);
-  window.addEventListener('load', atualiza);
-  atualiza();
+  window.addEventListener('load', function () { if (q === 'b') { lista.style.scrollBehavior = 'auto'; irPara(0); lista.style.scrollBehavior = ''; } atualiza(); });
+  atualiza(); adia();
 
   /* arrastar com o mouse (no toque o navegador já rola sozinho) */
-  var x0 = 0, s0 = 0, moveu = false, ativo = false;
+  var x0 = 0, s0 = 0, moveu = false, segurando = false;
   lista.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    ativo = true; moveu = false; x0 = e.clientX; s0 = lista.scrollLeft;
+    segurando = true; moveu = false; x0 = e.clientX; s0 = lista.scrollLeft;
   });
   window.addEventListener('pointermove', function (e) {
-    if (!ativo) return;
+    if (!segurando) return;
     var dx = e.clientX - x0;
     if (!moveu && Math.abs(dx) > 5) { moveu = true; lista.classList.add('arrastando'); }
     if (moveu) lista.scrollLeft = s0 - dx;
   });
   window.addEventListener('pointerup', function () {
-    if (!ativo) return; ativo = false;
-    if (moveu) {
-      lista.classList.remove('arrastando');
-      var p = passo(); lista.scrollTo({ left: Math.round(lista.scrollLeft / p) * p });
-    }
+    if (!segurando) return; segurando = false;
+    if (!moveu) return;
+    lista.classList.remove('arrastando');
+    if (q === 'b') { atualiza(); irPara(atual); } else { var p = passo(); lista.scrollTo({ left: Math.round(lista.scrollLeft / p) * p }); }
+    adia();
   });
   lista.addEventListener('dragstart', function (e) { e.preventDefault(); });
 })();
