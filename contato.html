@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/zocar.css?v=62">
+  <link rel="stylesheet" href="css/zocar.css?v=63">
 </head>
 <body class="pagina-contato vazia">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -48,6 +48,10 @@
           <p class="rotulo">Contato</p>
           <h1 id="t-contato">Fale com o Grupo Zocar Rio</h1>
           <p class="contato__apoio" data-revela style="--i:1"><span class="lorem" data-car="110">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore ma.</span></p>
+          <div class="contato__atalhos">
+            <a class="contato__atalho" href="tel:+552124720117"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Ligar</a>
+            <a class="contato__atalho" href="mailto:comercial@zocarrio.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 7.2L4.9 7.5V8l7.1 4.7L19.1 8v-.5z"/></svg>E-mail</a>
+          </div>
           <div class="unidades">
             <article>
               <span class="mono">Matriz</span><h3>Rio de Janeiro, RJ</h3>
@@ -73,10 +77,10 @@
           <h3 id="t-mensagem" class="mensagem__titulo">Envie uma mensagem</h3>
           <p class="mensagem__apoio">Campos com <span aria-hidden="true">*</span><span class="so-leitor">asterisco</span> são obrigatórios.</p>
           <div class="mensagem__campos">
-            <div class="campo"><label for="fm-nome">Nome <span aria-hidden="true">*</span></label><input id="fm-nome" name="nome" autocomplete="name" required maxlength="120"><small class="campo__erro" id="fm-nome-erro"></small></div>
-            <div class="campo"><label for="fm-empresa">Empresa</label><input id="fm-empresa" name="empresa" autocomplete="organization" maxlength="120"><small class="campo__erro"></small></div>
-            <div class="campo"><label for="fm-email">E-mail <span aria-hidden="true">*</span></label><input id="fm-email" name="email" type="email" autocomplete="email" required maxlength="160"><small class="campo__erro" id="fm-email-erro"></small></div>
-            <div class="campo"><label for="fm-telefone">Telefone ou WhatsApp <span aria-hidden="true">*</span></label><input id="fm-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" placeholder="(00) 00000-0000"><small class="campo__erro" id="fm-telefone-erro"></small></div>
+            <div class="campo"><label for="fm-nome">Nome <span aria-hidden="true">*</span></label><input id="fm-nome" name="nome" autocomplete="name" autocapitalize="words" enterkeyhint="next" required maxlength="120"><small class="campo__erro" id="fm-nome-erro"></small></div>
+            <div class="campo"><label for="fm-empresa">Empresa</label><input id="fm-empresa" name="empresa" autocomplete="organization" autocapitalize="words" enterkeyhint="next" maxlength="120"><small class="campo__erro"></small></div>
+            <div class="campo"><label for="fm-email">E-mail <span aria-hidden="true">*</span></label><input id="fm-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required maxlength="160"><small class="campo__erro" id="fm-email-erro"></small></div>
+            <div class="campo"><label for="fm-telefone">Telefone ou WhatsApp <span aria-hidden="true">*</span></label><input id="fm-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required maxlength="16" placeholder="(00) 00000-0000"><small class="campo__erro" id="fm-telefone-erro"></small></div>
             <div class="campo campo--cheio">
               <label for="fm-assunto">Assunto <span aria-hidden="true">*</span></label>
               <select id="fm-assunto" name="assunto" required>
@@ -87,7 +91,7 @@
               </select>
               <small class="campo__erro" id="fm-assunto-erro"></small>
             </div>
-            <div class="campo campo--cheio"><label for="fm-mensagem">Mensagem <span aria-hidden="true">*</span></label><textarea id="fm-mensagem" name="mensagem" required maxlength="2000" placeholder="Equipamento, local da operação, prazo..."></textarea><small class="campo__erro" id="fm-mensagem-erro"></small></div>
+            <div class="campo campo--cheio"><label for="fm-mensagem">Mensagem <span aria-hidden="true">*</span></label><textarea id="fm-mensagem" name="mensagem" rows="4" enterkeyhint="enter" required maxlength="2000" placeholder="Equipamento, local da operação, prazo..."></textarea><small class="campo__erro" id="fm-mensagem-erro"></small></div>
             <div class="campo campo--isca" aria-hidden="true"><label for="fm-site">Não preencha</label><input id="fm-site" name="site" tabindex="-1" autocomplete="off"></div>
             <div class="campo campo--cheio campo--aceite">
               <label class="aceite"><input type="checkbox" id="fm-aceite" name="aceite" required> <span>Concordo que o Grupo Zocar Rio use estes dados apenas para responder a esta mensagem.</span></label>
@@ -137,8 +141,8 @@
   <dialog class="dossie" data-dossie aria-labelledby="dossie-titulo"></dialog>
 
   <script>window.ZOCAR_WHATSAPP = '5500000000000'; window.ZOCAR_FORM = '';</script>
-  <script src="js/patio.js?v=62"></script>
-  <script src="js/zocar.js?v=62"></script>
-  <script src="js/instagram.js?v=62"></script>
+  <script src="js/patio.js?v=63"></script>
+  <script src="js/zocar.js?v=63"></script>
+  <script src="js/instagram.js?v=63"></script>
 </body>
 </html>

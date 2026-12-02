@@ -534,7 +534,13 @@
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var falhas = Object.keys(regras).filter(function (n) { return !confere(n); });
-    if (falhas.length) { form.elements[falhas[0]].focus(); mostra('erro', 'Confira os campos destacados.'); return; }
+    if (falhas.length) {
+      var primeiro = form.elements[falhas[0]];
+      primeiro.closest('.campo').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      primeiro.focus({ preventScroll: true });
+      mostra('erro', falhas.length === 1 ? 'Falta 1 campo.' : 'Faltam ' + falhas.length + ' campos.');
+      return;
+    }
     if (form.site.value) { form.reset(); mostra('ok', 'Mensagem enviada. Obrigado!'); return; }   // isca: robô
     if (!destino) {
       mostra('ok', 'Prévia de demonstração: a mensagem não foi enviada. Na versão final, ela chega ao comercial do Grupo Zocar Rio.');

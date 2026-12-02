@@ -1282,3 +1282,38 @@ html { scroll-padding-top: 80px; }
 .vazia main .mensagem__apoio { margin: 6px 0 clamp(16px, 2.4svh, 24px); }
 .vazia main .mensagem__aviso { margin-top: 14px; }
 .aceite input { margin-top: 2px !important; }
+
+/* ==========================================================================
+   Contato no celular e tablet (02/12)
+   O formulário vem logo depois do título; telefones e endereços ficam abaixo dele.
+   ========================================================================== */
+.contato__atalhos { display: none; }
+@media (max-width: 1100px) {
+  .chamada--pagina .chamada__texto { display: flex; flex-direction: column; gap: 0; }
+  .chamada--pagina .contato__info { display: contents; }
+  .chamada--pagina .mensagem { order: 1; margin-top: var(--r-bloco); scroll-margin-top: 84px; }
+  .chamada--pagina .unidades { order: 2; margin-top: calc(var(--r-bloco) * 1.4); }
+  .chamada--pagina .contato__canais { order: 3; }
+}
+@media (max-width: 599px) {
+  .chamada--pagina .chamada__texto { padding-top: 36px !important; padding-bottom: 48px !important; }
+  .chamada--pagina h1 { font-size: clamp(2.2rem, 10.5vw, 2.9rem); max-width: none; }
+  .vazia main .contato__apoio { margin-top: 12px; font-size: 1rem; }
+  .contato__atalhos { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .contato__atalho { flex: 1 1 0; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-radius: 999px; border: 1px solid oklch(var(--branco-lch) / 0.3); color: var(--branco); font-weight: 600; font-size: .95rem; text-decoration: none; white-space: nowrap; }
+  .contato__atalho svg { width: 18px; height: 18px; fill: currentColor; }
+  .contato__atalho--form { background: var(--branco); color: var(--petroleo); border-color: var(--branco); }
+  .contato__atalho:active { transform: scale(.97); }
+
+  .chamada--pagina .mensagem { margin: 24px calc(-1 * var(--margem) + 6px) 0; padding: 26px 20px 22px; border-radius: 16px; }
+  .mensagem__titulo { font-size: 1.7rem; }
+  .mensagem__campos { gap: 16px; }
+  .mensagem .campo label { font-size: .92rem; }
+  .mensagem .campo input:not([type="checkbox"]), .mensagem .campo select, .mensagem .campo textarea { min-height: 52px; font-size: 16px; padding: 12px 14px; }
+  .mensagem .campo textarea { min-height: 112px; }
+  .campo__erro { font-size: .84rem; }
+  .aceite { font-size: .9rem !important; line-height: 1.45; padding: 4px 0; }
+  .aceite input { width: 22px; height: 22px; }
+  .mensagem__enviar { min-height: 56px; font-size: 1.05rem; border-radius: 12px; }
+  .chamada--pagina .unidades article { padding: 18px 0; }
+}
