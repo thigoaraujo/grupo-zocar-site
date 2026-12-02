@@ -454,3 +454,21 @@
   });
   lista.addEventListener('dragstart', function (e) { e.preventDefault(); });
 })();
+
+/* ---------- Celular e tablet: três variações (02/12, só na prévia) ----------
+   Troca a classe m-a | m-b | m-c no <html> na hora, sem recarregar; guarda a escolha. */
+(function () {
+  var nav = document.querySelector('.variacoes-mob');
+  var raiz = document.documentElement;
+  var q = (location.search.match(/mobile=([abc])/) || [])[1];
+  try { q = q || localStorage.getItem('zocar-mobile'); } catch (e) {}
+  q = /^[abc]$/.test(q || '') ? q : 'a';
+  var aplica = function (v) {
+    raiz.classList.remove('m-a', 'm-b', 'm-c'); raiz.classList.add('m-' + v);
+    if (nav) nav.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mob') === v)); });
+    try { localStorage.setItem('zocar-mobile', v); } catch (e) {}
+    window.dispatchEvent(new Event('resize'));
+  };
+  aplica(q);
+  if (nav) nav.addEventListener('click', function (e) { var b = e.target.closest('[data-mob]'); if (b) aplica(b.getAttribute('data-mob')); });
+})();
