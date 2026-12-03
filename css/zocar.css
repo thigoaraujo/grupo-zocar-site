@@ -120,7 +120,7 @@ p { margin: 0 0 1em; }
 .abertura h1 { grid-column: 1; max-width: 15ch; font-size: clamp(2.6rem, 5.6vw, 5.6rem); text-wrap: balance; }
 .abertura h1 em { font-style: normal; color: var(--amarelo); }
 .abertura__lado { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
-.abertura__lado p { margin: 0; font-size: 1.1rem; color: oklch(var(--branco-lch) / 0.88); max-width: 40ch; }
+.abertura__lado p { margin: 0; font-size: 1.1rem; color: oklch(var(--branco-lch) / 0.88); max-width: 40ch; text-wrap: pretty; }
 .abertura__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .abertura__faixa { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--linha-clara); margin-top: clamp(20px, 3vw, 40px); }
 .abertura__faixa div { padding: 16px 16px 0 0; }
@@ -1039,13 +1039,12 @@ html { scroll-padding-top: 80px; }
 .setores__titulo { font-size: var(--t-apoio); max-width: 13ch; }
 .setores__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1vw, 16px); }
 .setores__lista li { position: relative; aspect-ratio: 3 / 4.3; max-height: min(62svh, 520px); overflow: hidden; border-radius: 10px; background: var(--carvao-2); isolation: isolate; }
-.setores__lista img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva); }
+.setores__lista img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; transition: transform 1.2s var(--curva); }
 .setores__lista li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(var(--petroleo-lch) / 0.05) 30%, oklch(var(--petroleo-fundo-lch) / 0.88) 100%); background: linear-gradient(in oklch 180deg, oklch(var(--petroleo-lch) / 0.05) 30%, oklch(var(--petroleo-fundo-lch) / 0.88) 100%); }
 .setores__lista span { position: absolute; left: clamp(12px, 1.2vw, 20px); right: clamp(12px, 1.2vw, 20px); bottom: clamp(14px, 1.6vw, 22px); font-stretch: 85%; font-weight: 600; font-size: clamp(1.05rem, 1.35vw, 1.4rem); line-height: 1.1; }
 .setores__lista li:hover img { transform: scale(1.05); }
 .setores + .chamada { border-top: 1px solid var(--linha-clara); }
 .mexe .vazia .setores [data-revela]:not(.titulo-mascara) { transition-delay: calc(150ms + var(--i, 0) * 80ms); }
-.setores__lista img[src*="banner-capa"] { object-position: 66% 50%; }
 @media (min-width: 901px) and (max-width: 1180px) {
   .setores { grid-template-columns: minmax(0, 1fr); }
   .setores__titulo { max-width: 24ch; }
