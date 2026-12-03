@@ -1019,6 +1019,10 @@ html { scroll-padding-top: 80px; }
 .escala--dupla .escala__corpo { margin-top: var(--r-titulo); max-width: 54ch; }
 .escala--dupla .escala__corpo p { margin: 0 0 .9em; font-size: 1.05rem; line-height: 1.6; }
 .escala--dupla .escala__corpo p:last-child { margin-bottom: 0; }
+/* 03/12: mais ar abaixo do título, mesma margem direita em todos os parágrafos, destaques em negrito */
+.escala--dupla .escala__corpo { margin-top: calc(var(--r-titulo) * 1.7); max-width: 46ch; }
+.escala--dupla .escala__corpo p, .escala--dupla .escala__corpo p:last-child { max-width: none; margin-top: 0; font-size: 1.05rem; }
+.escala--dupla .escala__corpo strong { font-weight: 650; }
 @media (min-width: 901px) {
   .escala--dupla { grid-template-rows: minmax(0, 1fr); align-items: center; }
   .escala--dupla .escala__fotos { grid-column: 1 / span 6; grid-row: 1; height: 100%; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
